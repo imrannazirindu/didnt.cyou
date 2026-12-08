@@ -6,6 +6,11 @@
   <title>didnt.cyou — Didn't see you coming</title>
   <meta name="description" content="didnt.cyou — a glowing, 3D-first home on the web. Didn't see you coming." />
   <meta name="theme-color" content="#05060f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="didnt.cyou" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -35,7 +40,19 @@
       <a href="#contact" class="magnetic">Contact</a>
     </nav>
     <a href="#contact" class="btn btn-small magnetic"><span>Say hi</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-primary mm-cta"><span>Say hi</span><i class="arrow">→</i></a>
+  </div>
 
   <main id="top">
     <!-- HERO -->
