@@ -240,22 +240,34 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   window.matchMedia("(min-width: 981px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-  /* ---------- Contact form (front-end only) ---------- */
+  /* ---------- Contact form ---------- */
   const form = document.getElementById("contactForm");
   const note = document.getElementById("formNote");
   const sendBtn = document.getElementById("sendBtn");
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       note.className = "form-note";
       note.textContent = "Sending your signal…";
       sendBtn.disabled = true;
-      setTimeout(() => {
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
         note.classList.add("ok");
         note.textContent = "Signal received. Didn't see you coming — but glad you're here.";
         form.reset();
+      } catch (err) {
+        note.classList.add("err");
+        note.textContent = err.message || "Could not send. Please try again.";
+      } finally {
         sendBtn.disabled = false;
-      }, 1100);
+      }
     });
   }
 })();

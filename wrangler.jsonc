@@ -1,12 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "didnt-cyou",
-  "compatibility_date": "2026-06-01",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  "send_email": [
+    { "name": "SEND_EMAIL" }
+  ],
   "routes": [
     { "pattern": "didnt.cyou", "custom_domain": true },
     { "pattern": "www.didnt.cyou", "custom_domain": true }
