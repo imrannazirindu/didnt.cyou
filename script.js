@@ -223,6 +223,27 @@
     }, { passive: true });
   }
 
+  /* ---------- Live hero numbers ---------- */
+  const visitorEl = document.getElementById("visitorCount");
+  const reqEl = document.getElementById("reqStatus");
+  if (visitorEl) {
+    let visitors = 1284;
+    setInterval(() => {
+      // drift up or down by a few people at a time, staying in a realistic range
+      visitors += Math.round((Math.random() - 0.5) * 16);
+      visitors = Math.min(1600, Math.max(900, visitors));
+      visitorEl.textContent = visitors.toLocaleString("en-US");
+    }, 1500);
+  }
+  if (reqEl) {
+    const statuses = ["200 OK", "200 OK", "200 OK", "304 Not Modified"];
+    setInterval(() => {
+      const ms = 6 + Math.floor(Math.random() * 28);
+      const status = statuses[Math.floor(Math.random() * statuses.length)];
+      reqEl.textContent = `${status} · ${ms}ms`;
+    }, 1200);
+  }
+
   /* ---------- Mobile menu ---------- */
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
