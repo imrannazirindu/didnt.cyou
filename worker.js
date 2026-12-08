@@ -1,6 +1,8 @@
 // didnt.cyou Worker: serves the static site and handles the contact form.
 
-const CONTACT_TO = "i@didnt.cyou";
+// Free-plan sending only delivers to verified addresses. i@didnt.cyou forwards
+// to this inbox, so submissions reach the same place.
+const CONTACT_TO = "duimran93@gmail.com";
 const CONTACT_FROM = "noreply@didnt.cyou";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
